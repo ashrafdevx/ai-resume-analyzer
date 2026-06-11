@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ResumeAI — Smart Resume Analyzer
+
+> Match your CV to any job in seconds.
+
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=flat-square&logo=tailwind-css)
+![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-412991?style=flat-square&logo=openai)
+
+**Live Demo:** [https://ai-resume-analyzer.vercel.app](https://ai-resume-analyzer.vercel.app)
+
+---
+
+## What it does
+
+- **Match Score** — AI compares your CV to the job description and returns a 0–100 match score
+- **Keyword Analysis** — Shows matched keywords (green) and missing ones (amber) at a glance
+- **Actionable Suggestions** — 3 specific, personalized improvements to make your CV stronger
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, TypeScript strict mode)
+- **Styling:** Tailwind CSS v4 + ShadCN UI (base-nova)
+- **AI:** OpenAI SDK (gpt-4o-mini)
+- **PDF Parsing:** pdf-parse
+- **Forms:** React Hook Form + Zod
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Clone the repo
+git clone https://github.com/ashrafdevx/ai-resume-analyzer.git
+cd ai-resume-analyzer
+
+# Install dependencies
+npm install
+
+# Add your OpenAI key
+cp .env.local.example .env.local
+# Edit .env.local and set OPENAI_API_KEY
+
+# Start the dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment Variables
 
-## Learn More
+Create a `.env.local` file in the root:
 
-To learn more about Next.js, take a look at the following resources:
+```
+OPENAI_API_KEY=your_openai_api_key_here
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Get your API key from [platform.openai.com](https://platform.openai.com).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## How it works
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. **Paste** a job description and upload your CV (PDF or text)
+2. **Submit** — the app sends both to GPT-4o-mini with a structured prompt
+3. **Review** your match score, keyword gaps, and personalized improvement tips
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Deployment (Vercel)
+
+1. Push to GitHub: `git push origin main`
+2. Go to [vercel.com](https://vercel.com) → New Project → Import your repo
+3. Framework: **Next.js** (auto-detected)
+4. Add environment variable: `OPENAI_API_KEY` = your key
+5. Click **Deploy**
+
+Your live URL: `https://ai-resume-analyzer-[hash].vercel.app`
+
+---
+
+## Author
+
+**Ashraf Nasib** — [github.com/ashrafdevx](https://github.com/ashrafdevx)
